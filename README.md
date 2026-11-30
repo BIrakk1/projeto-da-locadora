@@ -16,7 +16,7 @@
 | Entrega definitiva | **02/12/2026, até 23h59** | Código, documentação e tag `entrega-2026-12-02` |
 | Apresentação | **07/12/2026** | Demonstração, explicação técnica e arguição individual |
 
-**Link do repositório:** [inserir URL pública]  
+**Link do repositório:** https://github.com/BIrakk1/projeto-da-locadora  
 **Commit da entrega (hash):** `[preencher após a entrega]`  
 **Tag da entrega:** `entrega-2026-12-02`
 
@@ -48,11 +48,11 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 
 Atualizar o status somente após implementar e verificar cada requisito.
 
-- [ ] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
+- [X] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
 - [ ] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
 - [ ] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
 - [ ] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
-- [ ] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
+- [X] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
 - [ ] **RF06** — Devolução e liberação do veículo.
 - [ ] **RF07** — Consulta de locações com valor e situação.
 
