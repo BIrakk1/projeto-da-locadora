@@ -1,6 +1,6 @@
-package SubAplications;
+package entidades;
 
-public class Motocicleta extends Aplications.Veiculo{
+public class Motocicleta extends entidades.Veiculo{
     private static final int DiasDoDesconto = 7;
     private static final double Desc = 0.10;
 
