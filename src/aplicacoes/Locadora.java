@@ -144,4 +144,75 @@ public class Locadora {
     public int quantidadeLocacoes() {
         return locacoes.size();
     }
+
+    //RF03 – Consulta de veículos e RF04 – Registro de locações.
+    
+    public Veiculo consultarPorPlaca(String placa) {
+        if (placa == null) {
+            return null;
+        }
+        String procurada = placa.trim();
+        for (Veiculo a : veiculos) {
+            if (a.getPlaca().equalsIgnoreCase(procurada)) {
+                return a;
+            }
+        }
+        return null;
+    }
+
+    public void exibirVeiculoPorPlaca(String placa) {
+        Veiculo a = consultarPorPlaca(placa);
+        if (a == null) {
+            IO.println("Nenhum veiculo encontrado com a placa informada.");
+        } else {
+            exibirVeiculo(a);
+        }
+    }
+
+
+    public void listarPorDisponibilidade(boolean disponivel) {
+        boolean achou = false;
+        for (Veiculo a : veiculos) {
+            if (a.getDisponibilidade() == disponivel) {
+                exibirVeiculo(a);
+                achou = true;
+            }
+        }
+        if (!achou) {
+            IO.println(disponivel ? "Nenhum veiculo disponivel no momento."
+                    : "Nenhum veiculo indisponivel no momento.");
+        }
+    }
+
+
+    private void exibirVeiculo(Veiculo a) {
+        IO.println("Modelo: " + a.getModelo() +
+                "\nPlaca: " + a.getPlaca() +
+                "\nValor da diaria: " + a.getValorDiaria() +
+                "\n" + (a.getDisponibilidade() ? "Veiculo disponivel" : "Veiculo indisponivel") + "\n");
+    }
+
+
+    public Locacao registrarLocacao(Cliente cliente, Veiculo veiculo, int dias) throws VeiculoIndisponivelException {
+        if (cliente == null) {
+            throw new IllegalArgumentException("Cliente invalido: informe um cliente cadastrado.");
+        }
+        if (veiculo == null) {
+            throw new IllegalArgumentException("Veiculo invalido: informe um veiculo cadastrado.");
+        }
+        if (dias <= 0) {
+            throw new IllegalArgumentException("Dias invalidos: a locacao precisa ter pelo menos 1 dia.");
+        }
+        if (!veiculo.getDisponibilidade()) {
+            throw new VeiculoIndisponivelException("O veiculo de placa " + veiculo.getPlaca() + " ja esta locado.");
+        }
+
+        double valorTotal = veiculo.calcularValorLocacao(dias);
+
+        Locacao locacao = new Locacao(cliente, veiculo, dias, valorTotal);
+
+        veiculo.setDisponibilidade(false);
+        adicionarLocacao(locacao);
+        return locacao;
+    }
 }
