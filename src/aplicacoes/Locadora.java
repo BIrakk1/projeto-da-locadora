@@ -4,9 +4,11 @@ import excecoes.VeiculoJaCadastradoException;
 import java.util.ArrayList;
 import entidades.Cliente;
 import java.util.List;
+import entidades.Locacao;
 
 public class Locadora {
     private ArrayList<Veiculo> veiculos = new ArrayList<>();
+    private ArrayList<Locacao> locacoes = new ArrayList<>();
 
     public void cadastroVeiculo(Veiculo a) throws VeiculoJaCadastradoException {
         if (buscarPlaca(a.getPlaca()) != null) {
@@ -110,5 +112,36 @@ public class Locadora {
 
         clientes.remove(c);
         return true;
+    }
+    public void adicionarLocacao(Locacao locacao) {
+        if (locacao == null) {
+            System.out.println("Erro: locação inválida.");
+            return;
+        }
+
+        locacoes.add(locacao);
+    }
+
+    public void consultarLocacoes() {
+        if (locacoes.isEmpty()) {
+            System.out.println("Nenhuma locação cadastrada.");
+            return;
+        }
+
+        System.out.println("\n========== CONSULTA DE LOCAÇÕES ==========");
+
+        for (Locacao locacao : locacoes) {
+            System.out.println("\nCliente: " + locacao.getCliente().getNome());
+            System.out.println("Veículo: " + locacao.getVeiculo().getModelo());
+            System.out.println("Placa: " + locacao.getVeiculo().getPlaca());
+            System.out.println("Dias contratados: " + locacao.getDiasContratados());
+            System.out.printf("Valor total: R$ %.2f%n", locacao.getValorTotal());
+            System.out.println("Situação: " + (locacao.isAtiva() ? "Ativa" : "Encerrada"));
+            System.out.println("------------------------------------------");
+        }
+    }
+
+    public int quantidadeLocacoes() {
+        return locacoes.size();
     }
 }
