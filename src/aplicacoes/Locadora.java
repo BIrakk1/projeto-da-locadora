@@ -1,6 +1,7 @@
 package aplicacoes;
 import entidades.Veiculo;
 import excecoes.VeiculoJaCadastradoException;
+import excecoes.VeiculoIndisponivelException;
 import java.util.ArrayList;
 import entidades.Cliente;
 import java.util.List;
