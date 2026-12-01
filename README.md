@@ -6,8 +6,6 @@
 **Professor:** Victor Ferreira  
 **Grupo:** Grupo 3
 
-> **Repositório-modelo.** Substitua os campos entre colchetes, registre as decisões reais do grupo e implemente o projeto. Este modelo não contém a solução do sistema.
-
 ## 1. Identificação e prazos
 
 | Marco | Prazo | Entrega esperada |
@@ -49,7 +47,7 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 Atualizar o status somente após implementar e verificar cada requisito.
 
 - [X] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
-- [ ] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
+- [X] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
 - [ ] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
 - [ ] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
 - [X] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
@@ -58,13 +56,13 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 ### 4.1 Conceitos de POO a demonstrar
 
-- [ ] Classes, objetos, métodos e construtores.
-- [ ] Encapsulamento, validação de estado e uso pertinente de `this`.
-- [ ] Herança entre tipos de veículos.
-- [ ] Classe abstrata e método abstrato.
+- [X] Classes, objetos, métodos e construtores.
+- [X] Encapsulamento, validação de estado e uso pertinente de `this`.
+- [X] Herança entre tipos de veículos.
+- [X] Classe abstrata e método abstrato.
 - [ ] Sobrescrita e polimorfismo em operação efetiva.
 - [ ] Interface Java declarada com `interface` e implementada com `implements`.
-- [ ] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
+- [X] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
 
 ## 5. Funcionalidades bônus (opcionais)
 
@@ -77,27 +75,41 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 | Item | Escolha do grupo |
 |---|---|
-| Versão do JDK | [informar] |
-| IDE | [informar] |
+| Versão do JDK | Java 25 (OpenJDK) |
+| IDE | IntelliJ IDEA |
 | Organização de pacotes | [informar] |
 | Biblioteca ou gerenciador de dependências (se houver) | [informar] |
 | Banco de dados (se houver) | [informar] |
 | Interface gráfica (se houver) | [informar] |
 
-Estrutura proposta (pode ser adaptada):
+Estrutura:
 
 ```text
 .
 ├── README.md                        # apresentação, equipe e evidências
-├── CONTRIBUTING.md                  # padrão de commits e colaboração
+├── CONTRIBUTING.md                   # padrão de commits e colaboração
 ├── .gitignore                       # arquivos que não devem ser enviados
 ├── .github/
-│   └── pull_request_template.md     # roteiro opcional de revisão
-├── src/                             # código Java implementado pelo grupo
+│   └── pull_request_template.md       # roteiro opcional de revisão
+├── src/                              # código Java do projeto
+│   ├── aplicacoes/
+│   │   └── Locadora.java
+│   ├── entidades/
+│   │   ├── Carro.java
+│   │   ├── Cliente.java
+│   │   ├── Locacao.java
+│   │   ├── Motocicleta.java
+│   │   └── Veiculo.java
+│   ├── excecoes/
+│   │   └── VeiculoJaCadastradoException.java
+│   ├── interfaces/
+│   │   └── Calculavel.java
+│   └── principal/
+│       └── Main.java
 ├── docs/
-│   ├── MODELAGEM.md                 # classes e relações
+│   ├── MODELAGEM.md                  # classes e relações
 │   └── CASOS_DE_TESTE.md            # verificações manuais
-└── database/                        # scripts somente se fizer o bônus JDBC
+└── database/                          # scripts SQL, caso implementado
 ```
 
 ## 7. Como compilar e executar
@@ -107,8 +119,6 @@ Estrutura proposta (pode ser adaptada):
 **Passo 1:** [comando ou procedimento exato para compilar/importar na IDE].  
 **Passo 2:** [comando ou procedimento exato para executar].  
 **Passo 3:** [exemplo de uso com dados fictícios].
-
-> Antes da entrega, substitua esta seção por instruções que outra pessoa consiga reproduzir. Não inclua senhas nem dados reais de clientes.
 
 ## 8. Casos de teste e limitações
 
