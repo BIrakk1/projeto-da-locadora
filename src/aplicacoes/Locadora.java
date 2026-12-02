@@ -213,6 +213,13 @@ public class Locadora {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veiculo invalido: informe um veiculo cadastrado.");
         }
+        
+        if (!clientes.contains(cliente)) {
+            throw new IllegalArgumentException("Cliente nao cadastrado: cadastre o cliente antes de locar.");
+        }
+        if (!veiculos.contains(veiculo)) {
+            throw new IllegalArgumentException("Veiculo nao cadastrado: cadastre o veiculo antes de locar.");
+        }
         if (dias <= 0) {
             throw new IllegalArgumentException("Dias invalidos: a locacao precisa ter pelo menos 1 dia.");
         }
