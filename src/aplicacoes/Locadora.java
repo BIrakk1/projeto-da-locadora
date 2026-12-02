@@ -221,4 +221,33 @@ public class Locadora {
         adicionarLocacao(locacao);
         return locacao;
     }
+    
+    public void devolverLocacao(Locacao locacao) {
+    
+        if (locacao == null) {
+            throw new IllegalArgumentException(
+                "Locação não encontrada."
+            );
+        }
+
+        if (!locacoes.contains(locacao)) {
+    throw new IllegalArgumentException(
+        "Esta locação não pertence a esta locadora."
+             );
+        }
+    
+        if (!locacao.isAtiva()) {
+            throw new IllegalStateException(
+                "Esta locação já foi encerrada."
+            );
+        }
+    
+        locacao.encerrar();
+    
+        locacao.getVeiculo().setDisponibilidade(true);
+    
+        System.out.println("Devolução realizada com sucesso!");
+    }
+
+
 }
