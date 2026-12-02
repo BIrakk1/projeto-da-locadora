@@ -1,9 +1,8 @@
 package entidades;
 
 public class Motocicleta extends entidades.Veiculo{
-    private static final int DiasDoDesconto = 7;
-    private static final double Desc = 0.10;
-
+    private static final int diasDesconto = 7;
+    private static final double desconto = 0.10;
     public Motocicleta(String modelo, String placa, double valorDiaria){
         super(modelo, placa, valorDiaria);
     }
@@ -11,9 +10,8 @@ public class Motocicleta extends entidades.Veiculo{
     @Override
     public double calcularValorLocacao(int dias){
         double total = valorDiaria * dias;
-
-        if(dias >= DiasDoDesconto){
-            total = total - (total * Desc);
+        if(dias >= diasDesconto){
+            total -= total * desconto;
         }
         return total;
     }
