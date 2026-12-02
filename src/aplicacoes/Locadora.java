@@ -10,7 +10,9 @@ import entidades.Locacao;
 public class Locadora {
     private ArrayList<Veiculo> veiculos = new ArrayList<>();
     private ArrayList<Locacao> locacoes = new ArrayList<>();
+    private List<Cliente> clientes = new ArrayList<>();
 
+    //parte dos cadastro de veiculos;
     public void cadastroVeiculo(Veiculo a) throws VeiculoJaCadastradoException {
         if (buscarPlaca(a.getPlaca()) != null) {
             throw new VeiculoJaCadastradoException("Veiculo ja cadastrado!");
@@ -19,8 +21,9 @@ public class Locadora {
     }
 
     public Veiculo buscarPlaca(String placa) {
+        String placanormal = Veiculo.normalizarPlaca(placa);
         for (Veiculo a : veiculos) {
-            if (a.getPlaca().equals(placa)) {
+            if (a.getPlaca().equals(placanormal)) {
                 return a;
             }
         }
@@ -40,12 +43,15 @@ public class Locadora {
         }
     }
 
-    //Cadastro de cliente;
-    private List<Cliente> clientes = new ArrayList<>();
-    private int proximoId = 1;
+    //parte do cadastro de cliente;
+    //private int proximoId = 1; Obs.: Descobrir se tem uso ou não. Por enquanto, removida :)
 
     public static String cpfNormal(String cpf) {
-        return cpf.replace(".", "").replace("-", "").trim();
+        if (cpf == null || cpf.isBlank()) {
+            return "";
+        }
+        String cpfnormal = cpf.replace(".", "").replace("-", "");
+        return cpfnormal;
     }
 
     public static boolean cpfValido(String cpf) {
@@ -65,8 +71,10 @@ public class Locadora {
             throw new IllegalArgumentException("O ID tem que ser maior que zero.");
         } else if (idExiste(id)) {
             throw new IllegalArgumentException("Já existe cliente com esse ID.");
-        } else if (!cpfValido(String.valueOf(cpf))) {
-            throw new IllegalArgumentException("O CPF deve ter 11 dígitos.");
+        } else if (!cpfValido(cpf)) {
+            throw new IllegalArgumentException("CPF inválido!.");
+        } else if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("O nome deve ser preenchido.");
         }
 
         String cpfLimpo = cpfNormal(cpf);
@@ -114,6 +122,7 @@ public class Locadora {
         clientes.remove(c);
         return true;
     }
+    //parte de locação?
     public void adicionarLocacao(Locacao locacao) {
         if (locacao == null) {
             System.out.println("Erro: locação inválida.");
@@ -146,15 +155,14 @@ public class Locadora {
         return locacoes.size();
     }
 
-    //RF03 – Consulta de veículos e RF04 – Registro de locações.
-    
+    //parte de consulta de veículos e registro de locações.
     public Veiculo consultarPorPlaca(String placa) {
         if (placa == null) {
             return null;
         }
-        String procurada = placa.trim();
+        String placaProcurada = Veiculo.normalizarPlaca(placa);
         for (Veiculo a : veiculos) {
-            if (a.getPlaca().equalsIgnoreCase(procurada)) {
+            if (a.getPlaca().equalsIgnoreCase(placaProcurada)) {
                 return a;
             }
         }
@@ -170,7 +178,6 @@ public class Locadora {
         }
     }
 
-
     public void listarPorDisponibilidade(boolean disponivel) {
         boolean achou = false;
         for (Veiculo a : veiculos) {
@@ -185,14 +192,12 @@ public class Locadora {
         }
     }
 
-
     private void exibirVeiculo(Veiculo a) {
         IO.println("Modelo: " + a.getModelo() +
                 "\nPlaca: " + a.getPlaca() +
                 "\nValor da diaria: " + a.getValorDiaria() +
                 "\n" + (a.getDisponibilidade() ? "Veiculo disponivel" : "Veiculo indisponivel") + "\n");
     }
-
 
     public Locacao registrarLocacao(Cliente cliente, Veiculo veiculo, int dias) throws VeiculoIndisponivelException {
         if (cliente == null) {
