@@ -24,23 +24,13 @@ Desenvolver uma aplicação Java para cadastrar clientes e veículos, registrar 
 
 ## 3. Equipe, responsabilidades e contribuições
 
-O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer com seu usuário real do GitHub. Até **23/11**, preencher a coluna *Responsabilidades planejadas*. Até **02/12**, atualizar *Entregas realizadas* e indicar evidências verificáveis no histórico. É possível revisar a distribuição de tarefas ao longo do trabalho, registrando as mudanças.
-
 | Integrante | GitHub | Responsabilidades planejadas | Entregas efetivamente realizadas | Evidências (commits/PRs) |
 |---|---|---|---|---|
 | Ubirajara Barbosa| @BIrakk1 | RF01 – Cadastro de veículos + validações de cadastro, Github/Readme e implementação e validação dos RF. | [Preencher após implementação] | [Links para commits/PRs] |
 | Marcos Roberto | marcosbrandao-cmyk | Testes e validações e RF07 - Consulta de locações  | [Preencher após implementação] | [Links para commits/PRs] |
-| William Gabriel | williamfausto-prog | RF02 - Cadastro de clientes e RF05 - Cálculo polimŕfico dos valores de locação | [Preencher após implementação] | [Links para commits/PRs] |
+| William Gabriel | williamfausto-prog | RF02 - Cadastro de clientes e RF05 - Cálculo polimŕfico dos valores de locação | | [Links para commits/PRs] |
 | José Diego| Diego11844 | RF06 - Devolução de veículos | [Preencher após implementação] | [Links para commits/PRs] |
 | Jonas Marques | Jasqueno | RF03 - Consulta de veículos e RF04 - Registro de locações | [Preencher após implementação] | [Links para commits/PRs] |
-
-> Ajuste a quantidade de linhas ao número real de integrantes. **Planejamento não equivale a comprovação de autoria.** A avaliação individual considerará as alterações efetivas e a capacidade de explicá-las. A distribuição acima é apenas ilustrativa; não há obrigação de manter essas atribuições.
-
-### 3.1 Registro de decisões e redistribuição de tarefas
-
-| Data | Decisão ou redistribuição | Responsáveis | Evidência |
-|---|---|---|---|
-| [dd/mm] | [Decisão tomada pelo grupo] | [@usuario] | [Issue, PR ou commit] |
 
 ## 4. Funcionalidades obrigatórias
 
@@ -48,11 +38,11 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 - [X] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
 - [X] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
-- [ ] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
-- [ ] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
+- [x] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
+- [x] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
 - [X] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
 - [ ] **RF06** — Devolução e liberação do veículo.
-- [ ] **RF07** — Consulta de locações com valor e situação.
+- [x] **RF07** — Consulta de locações com valor e situação.
 
 ### 4.1 Conceitos de POO a demonstrar
 
@@ -60,8 +50,8 @@ Atualizar o status somente após implementar e verificar cada requisito.
 - [X] Encapsulamento, validação de estado e uso pertinente de `this`.
 - [X] Herança entre tipos de veículos.
 - [X] Classe abstrata e método abstrato.
-- [ ] Sobrescrita e polimorfismo em operação efetiva.
-- [ ] Interface Java declarada com `interface` e implementada com `implements`.
+- [x] Sobrescrita e polimorfismo em operação efetiva.
+- [x] Interface Java declarada com `interface` e implementada com `implements`.
 - [X] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
 
 ## 5. Funcionalidades bônus (opcionais)
@@ -77,10 +67,9 @@ Atualizar o status somente após implementar e verificar cada requisito.
 |---|---|
 | Versão do JDK | Java 25 (OpenJDK) |
 | IDE | IntelliJ IDEA |
-| Organização de pacotes | [informar] |
-| Biblioteca ou gerenciador de dependências (se houver) | [informar] |
-| Banco de dados (se houver) | [informar] |
-| Interface gráfica (se houver) | [informar] |
+| Organização de pacotes | aplicacoes, entidades, excecoes, interfaces e principal |
+| Banco de dados (se houver) | Não implementado |
+| Interface gráfica (se houver) | Não implementado |
 
 Estrutura:
 
