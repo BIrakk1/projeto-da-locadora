@@ -123,14 +123,21 @@ public class Locadora {
         return true;
     }
     //parte de locação?
+    
     public void adicionarLocacao(Locacao locacao) {
         if (locacao == null) {
             System.out.println("Erro: locação inválida.");
             return;
         }
-
+    
+        if (locacoes.contains(locacao)) {
+            System.out.println("Erro: locação já cadastrada.");
+            return;
+        }
+    
         locacoes.add(locacao);
     }
+
 
     public void consultarLocacoes() {
         if (locacoes.isEmpty()) {
