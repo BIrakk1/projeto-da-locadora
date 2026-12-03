@@ -26,7 +26,7 @@ Desenvolver uma aplicação Java para cadastrar clientes e veículos, registrar 
 
 | Integrante | GitHub | Responsabilidades planejadas | Entregas efetivamente realizadas | Evidências (commits/PRs) |
 |---|---|---|---|---|
-| Ubirajara Barbosa| @BIrakk1 | RF01 – Cadastro de veículos + validações de cadastro, Github/Readme e implementação e validação dos RF. | [Preencher após implementação] | [Links para commits/PRs] |
+| Ubirajara Barbosa | @BIrakk1 | RF01 – Cadastro de veículos + validações de cadastro, GitHub/README e implementação e validação dos RF. | Implementação do cadastro de veículos e validação de placas; desenvolvimento da interface de cálculo; aprimoramento das validações e normalização das buscas; correção da integração do cadastro de clientes; implementação da persistência de veículos, clientes e locações com SQLite/JDBC; atualização da documentação e realização de testes gerais do sistema. | [7268839](https://github.com/BIrakk1/projeto-da-locadora/commit/726883950d4d2d23910d058d9d5bc35520cfc664), [d112f35](https://github.com/BIrakk1/projeto-da-locadora/commit/d112f35836b68799d172f00e9818344889cd159c), [dccf401](https://github.com/BIrakk1/projeto-da-locadora/commit/dccf40162e1b50560e4127193fbd0ad7c99c7bf5), [332f8f7](https://github.com/BIrakk1/projeto-da-locadora/commit/332f8f74b386d2abbdaa703497c4993b7936f5f0), [0c9a301](https://github.com/BIrakk1/projeto-da-locadora/commit/0c9a30155fee4acd8055f4dc051c05427b6ff16c), [e1096ef](https://github.com/BIrakk1/projeto-da-locadora/commit/e1096efbda7ef02d5aa80b16f0c0fe7403893cc3), [a6ef3a9](https://github.com/BIrakk1/projeto-da-locadora/commit/a6ef3a9108a6db467c3c52e8fce2f9f995b16d58), [6fd4cab](https://github.com/BIrakk1/projeto-da-locadora/commit/6fd4cab63ddaee04f38794d686819f30b8136c9e), [6d061be](https://github.com/BIrakk1/projeto-da-locadora/commit/6d061be4f084f9910d096a4456c3b16b7a9cb1af), [483e2dc](https://github.com/BIrakk1/projeto-da-locadora/commit/483e2dce24c1289eb08744d8f3f943e4b473dabe), [8c2e241](https://github.com/BIrakk1/projeto-da-locadora/commit/8c2e241d5a8337b993950a630917679adbccef74), [6bd15d9](https://github.com/BIrakk1/projeto-da-locadora/commit/6bd15d953aeadbb67a91dc3c82381fa90038981a), [59aaf5f](https://github.com/BIrakk1/projeto-da-locadora/commit/59aaf5fe3f4fab8b466b3c89668accbb4d5001ed), [2453cdf](https://github.com/BIrakk1/projeto-da-locadora/commit/2453cdfb0f4cb2cbdb4bf948fe8126984733434b) |
 | Marcos Roberto | marcosbrandao-cmyk | Testes e validações e RF07 - Consulta de locações  | [Preencher após implementação] | [Links para commits/PRs] |
 | William Gabriel | williamfausto-prog | RF02 - Cadastro de clientes e RF05 - Cálculo polimŕfico dos valores de locação | | [Links para commits/PRs] |
 | José Diego| Diego11844 | RF06 - Devolução de veículos | [Preencher após implementação] | [Links para commits/PRs] |
@@ -41,7 +41,7 @@ Atualizar o status somente após implementar e verificar cada requisito.
 - [x] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
 - [x] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
 - [X] **RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).
-- [ ] **RF06** — Devolução e liberação do veículo.
+- [x] **RF06** — Devolução e liberação do veículo.
 - [x] **RF07** — Consulta de locações com valor e situação.
 
 ### 4.1 Conceitos de POO a demonstrar
@@ -56,8 +56,7 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 ## 5. Funcionalidades bônus (opcionais)
 
-- [ ] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
-- [ ] **Interface gráfica (+0,5)**: telas funcionais integradas a cadastro, consulta, locação e devolução.
+- [x] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
 
 **Observação:** a interface Java exigida no código é diferente da interface gráfica bônus. Os bônus são independentes e a nota total é limitada a 10,0.
 
@@ -67,22 +66,35 @@ Atualizar o status somente após implementar e verificar cada requisito.
 |---|---|
 | Versão do JDK | Java 25 (OpenJDK) |
 | IDE | IntelliJ IDEA |
-| Organização de pacotes | aplicacoes, entidades, excecoes, interfaces e principal |
-| Banco de dados (se houver) | Não implementado |
+| Organização de pacotes | aplicacoes, entidades, excecoes, interfaces, principal e banco |
+| Banco de dados (se houver) | SQLite (JDBC) |
 | Interface gráfica (se houver) | Não implementado |
 
 Estrutura:
 
 ```text
 .
-├── README.md                        # apresentação, equipe e evidências
-├── CONTRIBUTING.md                   # padrão de commits e colaboração
-├── .gitignore                       # arquivos que não devem ser enviados
+├── README.md
+├── CONTRIBUTING.md
+├── .gitignore
 ├── .github/
-│   └── pull_request_template.md       # roteiro opcional de revisão
-├── src/                              # código Java do projeto
+│   └── pull_request_template.md
+├── database/
+│   └── .gitkeep
+├── docs/
+│   ├── CASOS_DE_TESTE.md
+│   └── MODELAGEM.md
+├── lib/
+│   └── sqlite-jdbc-3.54.1.0.jar
+├── src/
 │   ├── aplicacoes/
 │   │   └── Locadora.java
+│   ├── banco/
+│   │   ├── Conexao.java
+│   │   └── dao/
+│   │       ├── ClienteDAO.java
+│   │       ├── LocacaoDAO.java
+│   │       └── VeiculoDAO.java
 │   ├── entidades/
 │   │   ├── Carro.java
 │   │   ├── Cliente.java
@@ -90,24 +102,54 @@ Estrutura:
 │   │   ├── Motocicleta.java
 │   │   └── Veiculo.java
 │   ├── excecoes/
+│   │   ├── VeiculoIndisponivelException.java
 │   │   └── VeiculoJaCadastradoException.java
 │   ├── interfaces/
 │   │   └── Calculavel.java
 │   └── principal/
 │       └── Main.java
-├── docs/
-│   ├── MODELAGEM.md                  # classes e relações
-│   └── CASOS_DE_TESTE.md            # verificações manuais
-└── database/                          # scripts SQL, caso implementado
+└── testes/
+    ├── TesteCompleto.java
+    └── TesteTodosRFs.java
 ```
 
 ## 7. Como compilar e executar
 
-**Pré-requisitos:** [versão do Java, dependências e eventuais configurações].
+**Pré-requisitos:**
+- JDK 25 (OpenJDK) instalado.
+- IntelliJ IDEA ou outra IDE compatível com Java.
+- Driver JDBC do SQLite disponível na pasta `lib/` do projeto.
 
-**Passo 1:** [comando ou procedimento exato para compilar/importar na IDE].  
-**Passo 2:** [comando ou procedimento exato para executar].  
-**Passo 3:** [exemplo de uso com dados fictícios].
+**Passo 1 — Clonar o repositório:**
+
+```bash
+git clone https://github.com/BIrakk1/projeto-da-locadora.git
+cd projeto-da-locadora
+```
+
+**Passo 2 — Configurar o projeto:**
+
+Abra o projeto no IntelliJ IDEA e configure o JDK 25.
+
+Adicione o arquivo `lib/sqlite-jdbc-3.54.1.0.jar` às dependências do módulo:
+- Acesse `File > Project Structure > Modules > Dependencies`.
+- Clique em `+` e selecione `JARs or Directories`.
+- Escolha o arquivo localizado em `lib/`.
+- Confirme a inclusão da biblioteca.
+
+**Passo 3 — Executar o sistema:**
+
+Localize a classe `Main.java`, no pacote `principal`, e execute o método `main()`.
+
+Na inicialização, o sistema verifica e cria as tabelas necessárias no banco SQLite, caso ainda não existam, e carrega os registros previamente armazenados.
+
+**Passo 4 — Utilizar o sistema:**
+
+Utilize as opções apresentadas no menu do terminal para cadastrar veículos e clientes, consultar registros, realizar locações e efetuar devoluções.
+
+**Persistência dos dados:**
+
+Os dados são armazenados localmente no arquivo `locadora.db`, criado no diretório de execução da aplicação. Os registros permanecem salvos mesmo após o encerramento do programa.
 
 ## 8. Casos de teste e limitações
 
