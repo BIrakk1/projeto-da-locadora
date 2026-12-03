@@ -30,7 +30,7 @@ Desenvolver uma aplicação Java para cadastrar clientes e veículos, registrar 
 | Marcos Roberto | marcosbrandao-cmyk | Testes e validações e RF07 - Consulta de locações  | [Preencher após implementação] | [Links para commits/PRs] |
 | William Gabriel | williamfausto-prog | RF02 - Cadastro de clientes e RF05 - Cálculo polimŕfico dos valores de locação | | [Links para commits/PRs] |
 | José Diego| Diego11844 | RF06 - Devolução de veículos | [Preencher após implementação] | [Links para commits/PRs] |
-| Jonas Marques | Jasqueno | RF03 - Consulta de veículos e RF04 - Registro de locações | [Preencher após implementação] | [Links para commits/PRs] |
+| Jonas Marques | Jasqueno | RF03 - Consulta de veículos e RF04 - Registro de locações | Implementação da consulta de veículos por placa, sem diferenciar maiúsculas de minúsculas, e da listagem por disponibilidade; implementação do registro de locações, com validação de cliente, veículo e dias, cálculo do valor pelo polimorfismo e atualização da disponibilidade do veículo; criação da exceção personalizada VeiculoIndisponivelException; correção do registro de locação para bloquear cliente e veículo não cadastrados, após o relatório de testes. | [c5ef87b](https://github.com/BIrakk1/projeto-da-locadora/commit/c5ef87bfbec5880c6221f4554a29e0afb33be68a), [e8b48ea](https://github.com/BIrakk1/projeto-da-locadora/commit/e8b48eaf605e563102754207db501c875bed8229), [4170de5](https://github.com/BIrakk1/projeto-da-locadora/commit/4170de5bcccadfd37ab7caea1dfd271e6c66165e), [4ee781f](https://github.com/BIrakk1/projeto-da-locadora/commit/4ee781f8861bb72f3b43ddc79a47af8145b744bb) |
 
 ## 4. Funcionalidades obrigatórias
 
