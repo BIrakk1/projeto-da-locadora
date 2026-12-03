@@ -1,4 +1,6 @@
 package aplicacoes;
+
+import banco.dao.ClienteDAO;
 import entidades.Veiculo;
 import excecoes.VeiculoJaCadastradoException;
 import excecoes.VeiculoIndisponivelException;
@@ -6,18 +8,37 @@ import java.util.ArrayList;
 import entidades.Cliente;
 import java.util.List;
 import entidades.Locacao;
+import banco.dao.VeiculoDAO;
+import java.sql.SQLException;
+import banco.dao.LocacaoDAO;
 
 public class Locadora {
     private ArrayList<Veiculo> veiculos = new ArrayList<>();
     private ArrayList<Locacao> locacoes = new ArrayList<>();
     private List<Cliente> clientes = new ArrayList<>();
+    private final ClienteDAO clienteDAO = new ClienteDAO(); // serve pro nosso banquinho
+    private final LocacaoDAO locacaoDAO = new LocacaoDAO(); // banquinho tb :)
+
 
     //parte dos cadastro de veiculos;
-    public void cadastroVeiculo(Veiculo a) throws VeiculoJaCadastradoException {
+    public void cadastroVeiculo(Veiculo a)
+            throws VeiculoJaCadastradoException {
+
         if (buscarPlaca(a.getPlaca()) != null) {
-            throw new VeiculoJaCadastradoException("Veiculo ja cadastrado!");
+            throw new VeiculoJaCadastradoException(
+                    "Veiculo ja cadastrado!"
+            );
         }
-        veiculos.add(a);
+
+        try {
+            veiculoDAO.salvar(a);
+            veiculos.add(a);
+
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Erro ao salvar veículo no banco de dados.", e
+            );
+        }
     }
 
     public Veiculo buscarPlaca(String placa) {
@@ -68,24 +89,41 @@ public class Locadora {
 
     public Cliente adicionar(int id, String cpf, String nome) {
         if (id <= 0) {
-            throw new IllegalArgumentException("O ID tem que ser maior que zero.");
+            throw new IllegalArgumentException(
+                    "O ID tem que ser maior que zero."
+            );
         } else if (idExiste(id)) {
-            throw new IllegalArgumentException("Já existe cliente com esse ID.");
+            throw new IllegalArgumentException(
+                    "Já existe cliente com esse ID."
+            );
         } else if (!cpfValido(cpf)) {
-            throw new IllegalArgumentException("CPF inválido!.");
+            throw new IllegalArgumentException("CPF inválido!");
         } else if (nome == null || nome.isBlank()) {
-            throw new IllegalArgumentException("O nome deve ser preenchido.");
+            throw new IllegalArgumentException(
+                    "O nome deve ser preenchido."
+            );
         }
 
         String cpfLimpo = cpfNormal(cpf);
 
         if (cpfExiste(cpfLimpo)) {
-            throw new IllegalArgumentException("Já existe um cliente com este CPF.");
+            throw new IllegalArgumentException(
+                    "Já existe um cliente com este CPF."
+            );
         }
 
         Cliente c = new Cliente(id, cpfLimpo, nome);
-        clientes.add(c);
-        return c;
+
+        try {
+            clienteDAO.salvar(c);
+            clientes.add(c);
+            return c;
+
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Erro ao salvar cliente no banco de dados.", e
+            );
+        }
     }
 
     public List<Cliente> listar() {
@@ -119,8 +157,20 @@ public class Locadora {
             return false;
         }
 
-        clientes.remove(c);
-        return true;
+        try {
+            boolean removido = clienteDAO.remover(id);
+
+            if (removido) {
+                clientes.remove(c);
+            }
+
+            return removido;
+
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Erro ao remover cliente do banco de dados.", e
+            );
+        }
     }
     //parte de locação?
     
@@ -159,6 +209,7 @@ public class Locadora {
     }
 
     public int quantidadeLocacoes() {
+
         return locacoes.size();
     }
 
@@ -175,6 +226,7 @@ public class Locadora {
         }
         return null;
     }
+
 
     public void exibirVeiculoPorPlaca(String placa) {
         Veiculo a = consultarPorPlaca(placa);
@@ -229,39 +281,96 @@ public class Locadora {
 
         double valorTotal = veiculo.calcularValorLocacao(dias);
 
-        Locacao locacao = new Locacao(cliente, veiculo, dias, valorTotal);
+        Locacao locacao = new Locacao(
+                cliente, veiculo, dias, valorTotal
+        );
 
-        veiculo.setDisponibilidade(false);
-        adicionarLocacao(locacao);
-        return locacao;
+        try {
+            locacaoDAO.salvar(locacao);
+
+            veiculo.setDisponibilidade(false);
+            adicionarLocacao(locacao);
+
+            return locacao;
+
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Erro ao registrar locação no banco de dados.", e
+            );
+        }
     }
     
     public void devolverLocacao(Locacao locacao) {
-    
+
         if (locacao == null) {
             throw new IllegalArgumentException(
-                "Locação não encontrada."
+                    "Locação não encontrada."
             );
         }
 
         if (!locacoes.contains(locacao)) {
-    throw new IllegalArgumentException(
-        "Esta locação não pertence a esta locadora."
-             );
-        }
-    
-        if (!locacao.isAtiva()) {
-            throw new IllegalStateException(
-                "Esta locação já foi encerrada."
+            throw new IllegalArgumentException(
+                    "Esta locação não pertence a esta locadora."
             );
         }
-    
-        locacao.encerrar();
-    
-        locacao.getVeiculo().setDisponibilidade(true);
-    
-        System.out.println("Devolução realizada com sucesso!");
+
+        if (!locacao.isAtiva()) {
+            throw new IllegalStateException(
+                    "Esta locação já foi encerrada."
+            );
+        }
+
+        try {
+            boolean devolvida = locacaoDAO.devolverPorPlaca(
+                    locacao.getVeiculo().getPlaca()
+            );
+
+            if (!devolvida) {
+                throw new IllegalStateException(
+                        "Não foi possível registrar a devolução no banco."
+                );
+            }
+
+            locacao.encerrar();
+            locacao.getVeiculo().setDisponibilidade(true);
+
+            IO.println("Devolução realizada com sucesso!");
+
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Erro ao registrar devolução no banco de dados.", e
+            );
+        }
     }
+    public Locacao buscarLocacaoAtivaPorPlaca(String placa) {
+        Veiculo veiculo = consultarPorPlaca(placa);
 
+        if (veiculo == null) {
+            return null;
+        }
 
+        for (Locacao locacao : locacoes) {
+            if (locacao.getVeiculo().equals(veiculo) && locacao.isAtiva()) {
+                return locacao;
+            }
+        }
+        return null;
+    }
+    private final VeiculoDAO veiculoDAO = new VeiculoDAO();
+
+    public Locadora() {
+        try {
+            veiculos.addAll(veiculoDAO.listarTodos());
+            clientes.addAll(clienteDAO.listarTodos());
+
+            locacoes.addAll(
+                    locacaoDAO.listarTodos(clientes, veiculos)
+            );
+
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Erro ao carregar dados do banco.", e
+            );
+        }
+    }
 }

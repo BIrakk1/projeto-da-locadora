@@ -32,7 +32,6 @@ public class Locacao {
         this.ativa = true;
     }
 
-
     public Cliente getCliente() {
         return cliente;
     }
