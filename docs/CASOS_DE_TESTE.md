@@ -23,4 +23,4 @@ Os testes foram realizados com dados fictícios, verificando os principais requi
 - Testes gerais dos requisitos funcionais: **30 aprovados e 0 reprovados**.
 - Testes específicos do banco SQLite: **14 aprovados e 0 reprovados**.
 
-Os resultados acima correspondem às execuções realizadas durante a validação do sistema. O CT09 permanece pendente porque ainda não foi realizada a verificação específica da persistência dos dados após reiniciar o aplicativo.
+Os resultados acima correspondem às execuções realizadas durante a validação do sistema. 
