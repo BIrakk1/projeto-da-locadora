@@ -19,7 +19,7 @@ Os testes foram realizados com dados fictícios, verificando os principais requi
 ## Resultado geral
 
 - Testes funcionais CT01 a CT08: **8 aprovados**.
-- Teste CT09: **pendente**.
+- Teste CT09: **aprovado**.
 - Testes gerais dos requisitos funcionais: **30 aprovados e 0 reprovados**.
 - Testes específicos do banco SQLite: **14 aprovados e 0 reprovados**.
 
